@@ -1,0 +1,381 @@
+:root {
+  --bg: #f7efe8;
+  --bg-2: #d7e2eb;
+  --text: #182230;
+  --muted: #536176;
+  --card: rgba(255, 255, 255, 0.84);
+  --line: rgba(24, 34, 48, 0.14);
+  --accent: #0f766e;
+  --accent-2: #1d4ed8;
+  --warn: #be123c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1000px 500px at 6% -10%, #fde68a 0%, transparent 45%),
+    radial-gradient(1000px 500px at 92% -10%, #bfdbfe 0%, transparent 45%),
+    linear-gradient(165deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 1.75rem auto 2.75rem;
+  display: grid;
+  gap: 1.35rem;
+  padding: 0.15rem;
+}
+
+.app-topbar {
+  border-radius: 24px;
+  border: 1px solid rgba(24, 34, 48, 0.12);
+  background: linear-gradient(140deg, #101827 0%, #1e3a8a 60%, #0f766e 100%);
+  color: #f8fafc;
+  padding: 1.45rem 1.55rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.app-topbar h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.25rem, 2.8vw, 2rem);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.print-btn,
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.62rem 0.95rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+  overflow: visible;
+}
+
+.panel {
+  border: 1px solid rgba(24, 34, 48, 0.1);
+  border-radius: 24px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 22px 48px rgba(14, 23, 38, 0.1);
+}
+
+.form-panel {
+  padding: 1.3rem;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.section-block {
+  border: 1px solid rgba(24, 34, 48, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 1.15rem;
+}
+
+.section-block h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.field-row.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  color: #213044;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(24, 34, 48, 0.16);
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.95);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.line-items-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.line-items-head h2 {
+  margin: 0;
+}
+
+.items-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.item-editor {
+  display: grid;
+  grid-template-columns: 1.9fr 0.8fr 1fr 1fr auto;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px dashed rgba(24, 34, 48, 0.18);
+  border-radius: 16px;
+  align-items: end;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.item-actions {
+  align-self: end;
+}
+
+.item-actions .danger {
+  background: linear-gradient(140deg, var(--warn) 0%, #e11d48 100%);
+}
+
+.preview-panel {
+  position: sticky;
+  top: 1rem;
+  padding: 1.3rem;
+  background: #fff;
+  overflow: visible;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  border-bottom: 1px solid rgba(24, 34, 48, 0.12);
+  padding-bottom: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.preview-header h2 {
+  margin: 0.35rem 0 0;
+}
+
+.invoice-date {
+  margin: 0;
+  color: var(--muted);
+}
+
+.preview-addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.preview-addresses h3,
+.invoice-notes h3 {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.preview-addresses p,
+.invoice-notes p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.9rem;
+}
+
+.invoice-table th,
+.invoice-table td {
+  text-align: left;
+  padding: 0.72rem 0.35rem;
+  border-bottom: 1px solid rgba(24, 34, 48, 0.1);
+  font-size: 0.9rem;
+}
+
+.invoice-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.totals-box {
+  margin-left: auto;
+  width: min(280px, 100%);
+  border: 1px solid rgba(24, 34, 48, 0.12);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  background: #fdfdfd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.totals-box p {
+  margin: 0;
+  padding: 0.48rem 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.totals-box .grand-total {
+  margin-top: 0.35rem;
+  border-top: 1px solid rgba(24, 34, 48, 0.14);
+  padding-top: 0.75rem;
+  font-size: 1.02rem;
+}
+
+.invoice-notes {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(24, 34, 48, 0.1);
+}
+
+@media (max-width: 1024px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto 1rem;
+    gap: 0.7rem;
+  }
+
+  .app-topbar {
+    border-radius: 14px;
+    padding: 0.9rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar-actions .print-btn {
+    width: 100%;
+  }
+
+  .panel,
+  .section-block,
+  .item-editor,
+  .totals-box {
+    border-radius: 16px;
+  }
+
+  .field-row.two-col,
+  .preview-addresses,
+  .item-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .item-actions .danger,
+  .line-items-head button {
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-topbar,
+  .form-panel {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-grid {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+
+  .preview-panel {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    position: static;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    font-size: 11px;
+  }
+}
